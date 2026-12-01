@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corpus of Soviet Romani</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>Corpus of Soviet Romani</h1>
+  <p class="sub" id="stats">Loading the index…</p>
+  <div class="script" id="script">
+    <button type="button" data-script="cyr" class="on">Cyrillic</button><button type="button" data-script="lat">Latin</button>
+  </div>
+</header>
+
+<section class="about">
+  <p>The corpus contains Romani books, newspapers and magazines published in the Soviet Union
+     in 1927–1938, with automatic morphological analysis by
+     <a href="https://github.com/burushona/uniparser-soviet-romani">uniparser-soviet-romani</a>.
+     The language of the texts is a standardized variety of Russian Romani (Glottocode nort2655).</p>
+  <p>This is an updated version of the corpus still available at
+     <a href="http://web-corpora.net/RomaniCorpus">web-corpora.net</a>, with a larger collection
+     of texts (about 1,000,000 tokens) and an improved analysis.</p>
+  <p>I thank Timofey Arkhangelsky, Sofya Oskolskaya, Anna Khadasevich, Mikhail Oslon, Viktor Shapoval, and Anton Tenser for their work on the earlier versions of the parser and the texts.</p>
+  <p>How to cite: Kozhanov, Kirill. 2026. <i>Corpus of Soviet Romani</i>.
+     <a href="https://burushona.github.io/soviet-romani-corpus/">https://burushona.github.io/soviet-romani-corpus/</a></p>
+</section>
+
+<main>
+<form id="query" autocomplete="off">
+  <div id="slots"></div>
+  <div class="row buttons">
+    <button type="button" id="addSlot">+ word</button>
+    <button type="button" id="removeSlot">− word</button>
+    <label class="check">order <select id="order"><option value="random">random</option><option value="text">by text</option></select></label>
+    <span class="spacer"></span>
+    <button type="submit" class="primary" id="search" disabled>Search</button>
+  </div>
+  <details>
+    <summary>Help: how to search</summary>
+    <div class="help">
+      <p><b>Word form, lemma, gloss, translation:</b> <code>*</code> stands for any letters, <code>?</code> for one letter:
+        <code>кэр*</code>, <code>*ибэн</code>. Word forms and lemmas can also be typed in Latin transliteration
+        (<code>kerdʼa</code>, <code>ker*</code>); the palatalisation mark <code>ʼ</code> may be left out. Write <code>/…/</code> for a regular expression: <code>/^(дро|дрэ)$/</code>.
+        Case does not matter.</p>
+      <p><b>Tags:</b> separate tags by commas; all of them must be present: <code>V,pst,3</code>.
+        Alternatives with <code>|</code>: <code>loc|abl</code>. A minus excludes a tag: <code>N,-pl</code>.
+        Lemma, tags, gloss and translation must all belong to the same analysis of the word.</p>
+      <p><b>Several words:</b> the distance says how far the next word may be: 1–1 means "right after",
+        1–3 "within the next three words", −2–2 "within two words on either side".</p>
+      <p>Words with several possible analyses match a query for any of them (there is no disambiguation yet).
+        Click a word to see its analyses, <b>⋯</b> for the sentences around a hit, and <b>text</b> to read the whole text.</p>
+      <p><b>Transliteration:</b> <span id="trTable"></span></p>
+      <p><b>Tags in the corpus:</b> <span id="tagList"></span></p>
+      <p><b>Downloading:</b> below the number of hits, <b>download table</b> saves the hits as a tab-separated file (.tsv)
+  with the left and right context, the hit, its transliteration, all its analyses (alternatives separated by <code>|</code>,
+  the words of a sequence by <code>‖</code>) and the metadata of the text. It opens in Excel, LibreOffice, R or Python.</p>
+    </div>
+  </details>
+</form>
+
+<section id="summary"></section>
+<section id="results"></section>
+<nav id="pager"></nav>
+</main>
+
+<div id="popup" hidden></div>
+<div id="reader" hidden><div class="rhead"><span id="rtitle"></span><button type="button" id="rclose">close ✕</button></div><div id="rbody"></div></div>
+
+<template id="slotTemplate">
+  <div class="slot">
+    <div class="dist" hidden>distance <input class="dmin" type="number" value="1"> – <input class="dmax" type="number" value="1"></div>
+    <div class="fields">
+      <label>word form<input class="wf" placeholder="e.g. кэрдэ*"></label>
+      <label>lemma<input class="lemma" placeholder="e.g. кэрэл"></label>
+      <label>tags<input class="gramm" placeholder="e.g. V,pst"></label>
+      <label>gloss<input class="gloss" placeholder="e.g. do*"></label>
+      <label>translation<input class="trans" placeholder="e.g. делать"></label>
+    </div>
+  </div>
+</template>
+
+<script src="translit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
